@@ -105,6 +105,7 @@ public class GroupsController : ControllerBase
     int pageSize = 50,
     CancellationToken cancellationToken = default)
     {
+        await Task.Delay(10, cancellationToken);
         page = Math.Max(1, page);
         pageSize = Math.Clamp(pageSize, 1, 200);
         int total = await _repository.CountAsync(cancellationToken);

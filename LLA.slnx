@@ -1,4 +1,6 @@
 <Solution>
   <Project Path="LanguageSchool/LanguageSchool.csproj" Id="8c279b58-d285-4531-aa9b-58e0e847e2e1" />
+  <Project Path="LoadTests/LoadTests.csproj" Id="e071b648-e80a-4c0c-8823-178767a38127" />
+  <Project Path="PerformanceLab/PerformanceLab.csproj" Id="1931547a-2b0c-470c-b11a-82c35da8a277" />
   <Project Path="RentalApi/LanguageLearnApi.csproj" />
 </Solution>

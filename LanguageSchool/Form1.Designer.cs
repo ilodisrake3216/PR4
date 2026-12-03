@@ -37,13 +37,13 @@
             equipmentGrid = new DataGridView();
             groupBox1 = new GroupBox();
             addButton = new Button();
-            numericUpDown1 = new NumericUpDown();
+            numRating = new NumericUpDown();
             label5 = new Label();
-            textBox4 = new TextBox();
-            textBox3 = new TextBox();
+            txtLink = new TextBox();
+            txtTeacher = new TextBox();
             label4 = new Label();
             label3 = new Label();
-            textBox1 = new TextBox();
+            txtLanguage = new TextBox();
             label2 = new Label();
             btnDelete = new Button();
             errorProvider1 = new ErrorProvider(components);
@@ -58,7 +58,7 @@
             pageLabel = new Label();
             ((System.ComponentModel.ISupportInitialize)equipmentGrid).BeginInit();
             groupBox1.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)numericUpDown1).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)numRating).BeginInit();
             ((System.ComponentModel.ISupportInitialize)errorProvider1).BeginInit();
             menuStrip1.SuspendLayout();
             SuspendLayout();
@@ -140,13 +140,13 @@
             // groupBox1
             // 
             groupBox1.Controls.Add(addButton);
-            groupBox1.Controls.Add(numericUpDown1);
+            groupBox1.Controls.Add(numRating);
             groupBox1.Controls.Add(label5);
-            groupBox1.Controls.Add(textBox4);
-            groupBox1.Controls.Add(textBox3);
+            groupBox1.Controls.Add(txtLink);
+            groupBox1.Controls.Add(txtTeacher);
             groupBox1.Controls.Add(label4);
             groupBox1.Controls.Add(label3);
-            groupBox1.Controls.Add(textBox1);
+            groupBox1.Controls.Add(txtLanguage);
             groupBox1.Controls.Add(label2);
             groupBox1.Location = new Point(21, 410);
             groupBox1.Margin = new Padding(4);
@@ -169,18 +169,18 @@
             addButton.UseVisualStyleBackColor = false;
             addButton.Click += addButton_Click_1;
             // 
-            // numericUpDown1
+            // numRating
             // 
-            numericUpDown1.BackColor = Color.FromArgb(255, 255, 192);
-            numericUpDown1.Location = new Point(160, 100);
-            numericUpDown1.Margin = new Padding(4);
-            numericUpDown1.Maximum = new decimal(new int[] { 5, 0, 0, 0 });
-            numericUpDown1.Minimum = new decimal(new int[] { 1, 0, 0, 0 });
-            numericUpDown1.Name = "numericUpDown1";
-            numericUpDown1.Size = new Size(305, 31);
-            numericUpDown1.TabIndex = 8;
-            numericUpDown1.ThousandsSeparator = true;
-            numericUpDown1.Value = new decimal(new int[] { 1, 0, 0, 0 });
+            numRating.BackColor = Color.FromArgb(255, 255, 192);
+            numRating.Location = new Point(160, 100);
+            numRating.Margin = new Padding(4);
+            numRating.Maximum = new decimal(new int[] { 5, 0, 0, 0 });
+            numRating.Minimum = new decimal(new int[] { 1, 0, 0, 0 });
+            numRating.Name = "numRating";
+            numRating.Size = new Size(305, 31);
+            numRating.TabIndex = 8;
+            numRating.ThousandsSeparator = true;
+            numRating.Value = new decimal(new int[] { 1, 0, 0, 0 });
             // 
             // label5
             // 
@@ -192,23 +192,23 @@
             label5.TabIndex = 7;
             label5.Text = "Ссылка";
             // 
-            // textBox4
+            // txtLink
             // 
-            textBox4.BackColor = Color.FromArgb(255, 255, 192);
-            textBox4.Location = new Point(741, 101);
-            textBox4.Margin = new Padding(4);
-            textBox4.Name = "textBox4";
-            textBox4.Size = new Size(283, 31);
-            textBox4.TabIndex = 6;
+            txtLink.BackColor = Color.FromArgb(255, 255, 192);
+            txtLink.Location = new Point(741, 101);
+            txtLink.Margin = new Padding(4);
+            txtLink.Name = "txtLink";
+            txtLink.Size = new Size(283, 31);
+            txtLink.TabIndex = 6;
             // 
-            // textBox3
+            // txtTeacher
             // 
-            textBox3.BackColor = Color.FromArgb(255, 255, 192);
-            textBox3.Location = new Point(741, 40);
-            textBox3.Margin = new Padding(4);
-            textBox3.Name = "textBox3";
-            textBox3.Size = new Size(283, 31);
-            textBox3.TabIndex = 5;
+            txtTeacher.BackColor = Color.FromArgb(255, 255, 192);
+            txtTeacher.Location = new Point(741, 40);
+            txtTeacher.Margin = new Padding(4);
+            txtTeacher.Name = "txtTeacher";
+            txtTeacher.Size = new Size(283, 31);
+            txtTeacher.TabIndex = 5;
             // 
             // label4
             // 
@@ -231,14 +231,14 @@
             label3.TabIndex = 2;
             label3.Text = "Средний бал";
             // 
-            // textBox1
+            // txtLanguage
             // 
-            textBox1.BackColor = Color.FromArgb(255, 255, 192);
-            textBox1.Location = new Point(160, 44);
-            textBox1.Margin = new Padding(4);
-            textBox1.Name = "textBox1";
-            textBox1.Size = new Size(304, 31);
-            textBox1.TabIndex = 1;
+            txtLanguage.BackColor = Color.FromArgb(255, 255, 192);
+            txtLanguage.Location = new Point(160, 44);
+            txtLanguage.Margin = new Padding(4);
+            txtLanguage.Name = "txtLanguage";
+            txtLanguage.Size = new Size(304, 31);
+            txtLanguage.TabIndex = 1;
             // 
             // label2
             // 
@@ -265,10 +265,6 @@
             // errorProvider1
             // 
             errorProvider1.ContainerControl = this;
-            // 
-            // helpProvider1
-            // 
-            helpProvider1.HelpNamespace = "";
             // 
             // toolTip1
             // 
@@ -362,7 +358,7 @@
             ((System.ComponentModel.ISupportInitialize)equipmentGrid).EndInit();
             groupBox1.ResumeLayout(false);
             groupBox1.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)numericUpDown1).EndInit();
+            ((System.ComponentModel.ISupportInitialize)numRating).EndInit();
             ((System.ComponentModel.ISupportInitialize)errorProvider1).EndInit();
             menuStrip1.ResumeLayout(false);
             menuStrip1.PerformLayout();
@@ -380,14 +376,14 @@
         private System.Windows.Forms.DataGridView equipmentGrid;
         private System.Windows.Forms.GroupBox groupBox1;
         private System.Windows.Forms.Label label3;
-        private System.Windows.Forms.TextBox textBox1;
+        private System.Windows.Forms.TextBox txtLanguage;
         private System.Windows.Forms.Label label2;
         private System.Windows.Forms.Label label5;
-        private System.Windows.Forms.TextBox textBox4;
-        private System.Windows.Forms.TextBox textBox3;
+        private System.Windows.Forms.TextBox txtLink;
+        private System.Windows.Forms.TextBox txtTeacher;
         private System.Windows.Forms.Label label4;
         private System.Windows.Forms.Button addButton;
-        private System.Windows.Forms.NumericUpDown numericUpDown1;
+        private System.Windows.Forms.NumericUpDown numRating;
         private Button btnDelete;
         private ErrorProvider errorProvider1;
         private HelpProvider helpProvider1;

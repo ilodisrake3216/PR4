@@ -17,28 +17,31 @@ public partial class Form1 : Form
         InitializeComponent();
         Help();
     }
+
     private void Help()
     {
-        numericUpDown1.DecimalPlaces = 1;
-        numericUpDown1.Increment = 0.1m;
+        helpProvider1.HelpNamespace = null;
+        numRating.DecimalPlaces = 1;
+        numRating.Increment = 0.1m;
         toolTip1.SetToolTip(loadButton, "Получить с сервера актуальный список групп");
         toolTip1.SetToolTip(cancelButton, "Прервать текущую операцию загрузки");
         toolTip1.SetToolTip(syncLoadButton, "Учебный эксперимент: блокировка интерфейса");
         toolTip1.SetToolTip(addButton, "Сохранить новую группу на сервере");
         toolTip1.SetToolTip(btnDelete, "Удалить выбранную группу из системы");
-        toolTip1.SetToolTip(textBox1, "Название изучаемого языка, от 2 символов");
-        toolTip1.SetToolTip(textBox3, "ФИО преподавателя группы");
-        toolTip1.SetToolTip(numericUpDown1, "Средний рейтинг группы (от 1.0 до 5.0)");
-        toolTip1.SetToolTip(textBox4, "Ссылка на чат или материалы группы");
-        textBox1.PlaceholderText = "Например: Английский";
-        textBox3.PlaceholderText = "Например: Иван Иванов";
-        textBox4.PlaceholderText = "Например: https://t.me";
-        helpProvider1.SetHelpString(textBox1, "Название изучаемого иностранного языка. От 2 до 100 символов. Например: Английский.");
-        helpProvider1.SetHelpString(textBox3, "ФИО преподавателя, ведущего занятия в этой группе.");
-        helpProvider1.SetHelpString(numericUpDown1, "Средний балл успеваемости группы по шкале от 1.0 до 5.0.");
-        helpProvider1.SetHelpString(textBox4, "Электронная ссылка на чат группы или учебные материалы.");
+        toolTip1.SetToolTip(txtLanguage, "Название изучаемого языка, от 2 символов");
+        toolTip1.SetToolTip(txtTeacher, "ФИО преподавателя группы");
+        toolTip1.SetToolTip(numRating, "Средний рейтинг группы (от 1.0 до 5.0)");
+        toolTip1.SetToolTip(txtLink, "Ссылка на чат или материалы группы");
+        txtLanguage.PlaceholderText = "Например: Английский";
+        txtTeacher.PlaceholderText = "Например: Иван Иванов";
+        txtLink.PlaceholderText = "Например: https://t.me";
+        helpProvider1.SetHelpString(txtLanguage, "Название изучаемого иностранного языка. От 2 до 100 символов. Например: Английский.");
+        helpProvider1.SetHelpString(txtTeacher, "ФИО преподавателя, ведущего занятия в этой группе.");
+        helpProvider1.SetHelpString(numRating, "Средний балл успеваемости группы по шкале от 1.0 до 5.0.");
+        helpProvider1.SetHelpString(txtLink, "Электронная ссылка на чат группы или учебные материалы.");
         helpProvider1.SetHelpString(equipmentGrid, "Список учебных групп на сервере. Для обновления нажмите кнопку «Загрузить». Подробнее — в меню «Справка».");
     }
+
     private void ShowErrors(ValidationProblem? problem)
     {
         if (problem?.Errors is null)
@@ -46,10 +49,10 @@ public partial class Form1 : Form
 
         var fields = new Dictionary<string, Control>(StringComparer.OrdinalIgnoreCase)
         {
-            ["Language"] = textBox1,
-            ["Teacher"] = textBox3,
-            ["Rating"] = numericUpDown1,
-            ["Link"] = textBox4
+            ["Language"] = txtLanguage,
+            ["Teacher"] = txtTeacher,
+            ["Rating"] = numRating,
+            ["Link"] = txtLink
         };
 
         foreach (var (field, messages) in problem.Errors)
@@ -70,6 +73,7 @@ public partial class Form1 : Form
         return "Исправьте ошибки (поля отмечены красным значком):" +
             Environment.NewLine + string.Join(Environment.NewLine, messages);
     }
+
     private async void loadButton_Click_1(object sender, EventArgs e)
     {
         progressBar.Visible = true;
@@ -116,32 +120,52 @@ public partial class Form1 : Form
             SetPageButtonsEnabled(true);
         }
     }
+
     private void cancelButton_Click_1(object sender, EventArgs e)
     {
         _cts?.Cancel();
         MessageBox.Show("Загрузка отменена пользователем.", "Отмена операции", MessageBoxButtons.OK, MessageBoxIcon.Information);
     }
+
     private void experiment_Click_1(object sender, EventArgs e)
     {
         statusLabel.Text = "Эксперимент (блокировка)...";
         progressBar.Visible = true;
+        Refresh();
         try
         {
-            var task = client.GetFromJsonAsync<List<Group>>("api/groups");
-            task.Wait();
-            equipmentGrid.DataSource = task.Result;
+            var uiTask = Task.Run(async () =>
+            {
+                var res = await client.GetAsync("api/groups?page=1&pageSize=50");
+                res.EnsureSuccessStatusCode();
+                var data = await res.Content.ReadFromJsonAsync<GroupsResponse>();
+                equipmentGrid.Invoke(() =>
+                {
+                    equipmentGrid.DataSource = data?.Items;
+                });
+            });
+            uiTask.GetAwaiter().GetResult();
             statusLabel.Text = "Готово (синхронно)";
         }
         catch (Exception ex)
         {
             statusLabel.Text = "Ошибка эксперимента";
-            MessageBox.Show(ex.InnerException?.Message ?? ex.Message, "Ошибка", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            MessageBox.Show(ex.Message, "Ошибка", MessageBoxButtons.OK, MessageBoxIcon.Error);
         }
         finally
         {
             progressBar.Visible = false;
         }
     }
+
+    private async Task RunBlockingUiOperationAsync()
+    {
+        var response = await client.GetAsync("api/groups?page=1&pageSize=50");
+        response.EnsureSuccessStatusCode();
+        var data = await response.Content.ReadFromJsonAsync<GroupsResponse>();
+        equipmentGrid.DataSource = data?.Items;
+    }
+
     private async void btnDelete_Click(object sender, EventArgs e)
     {
         if (equipmentGrid.SelectedRows.Count == 0)
@@ -171,23 +195,24 @@ public partial class Form1 : Form
             MessageBox.Show("Нет связи с сервером:\n" + ex.Message, "Ошибка соединения", MessageBoxButtons.OK, MessageBoxIcon.Error);
         }
     }
+
     private async void addButton_Click_1(object sender, EventArgs e)
     {
         errorProvider1.Clear();
 
-        if (string.IsNullOrWhiteSpace(textBox1.Text))
+        if (string.IsNullOrWhiteSpace(txtLanguage.Text))
         {
-            errorProvider1.SetError(textBox1, "Укажите название языка");
-            textBox1.Focus();
+            errorProvider1.SetError(txtLanguage, "Укажите название языка");
+            txtLanguage.Focus();
             return;
         }
 
         var request = new
         {
-            Language = textBox1.Text,
-            Teacher = textBox3.Text,
-            Rating = numericUpDown1.Value,
-            Link = string.IsNullOrWhiteSpace(textBox4.Text) ? null : textBox4.Text
+            Language = txtLanguage.Text,
+            Teacher = txtTeacher.Text,
+            Rating = numRating.Value,
+            Link = string.IsNullOrWhiteSpace(txtLink.Text) ? null : txtLink.Text
         };
 
         try
@@ -221,6 +246,7 @@ public partial class Form1 : Form
             MessageBox.Show("Нет связи с сервером:\n" + ex.Message, "Ошибка соединения", MessageBoxButtons.OK, MessageBoxIcon.Error);
         }
     }
+
     private void userGuide_Click(object sender, EventArgs e)
     {
         string path = Path.Combine(AppContext.BaseDirectory, "Help", "index.html");
@@ -231,6 +257,7 @@ public partial class Form1 : Form
         }
         Process.Start(new ProcessStartInfo(path) { UseShellExecute = true });
     }
+
     private void about_Click(object sender, EventArgs e)
     {
         MessageBox.Show(
@@ -240,6 +267,7 @@ public partial class Form1 : Form
             "Автор: Чернобай А.А., группа 24-ИСП-1",
             "О программе", MessageBoxButtons.OK, MessageBoxIcon.Information);
     }
+
     private void SetupGridHeaders()
     {
         if (equipmentGrid.Columns[nameof(GroupListItem.Id)] is { } idCol)
@@ -285,3 +313,7 @@ public partial class Form1 : Form
     }
 }
 
+public class GroupsResponse
+{
+    public List<Group> Items { get; set; } = new();
+}
